@@ -1,22 +1,19 @@
 #include <stdio.h>
-#include "model.h"
+#include <math.h>
 #include "control.h"
 
-int main() {
-    double x1 = 3.5;
-    double q1 = calculate_q(x1);
-    printf("X: %.2f, Q: %.2f\n", x1, q1);
-    print_state(check_control(q1));
-
-    double x2 = 1.0;
-    double q2 = calculate_q(x2);
-    printf("X: %.2f, Q: %.2f\n", x2, q2);
-    print_state(check_control(q2));
-
-    double x3 = 8.0;
-    double q3 = calculate_q(x3);
-    printf("X: %.2f, Q: %.2f\n", x3, q3);
-    print_state(check_control(q3));
-
+int check_control(double q) {
+    if (fabs(q - 50.0) > 11.0) {
+        return 1;
+    }
     return 0;
+}
+
+void print_state(int state) {
+    if (state == 0) {
+        printf("Состояние: НОРМА\n");
+    }
+    else {
+        printf("Состояние: ТРЕВОГА\n");
+    }
 }
